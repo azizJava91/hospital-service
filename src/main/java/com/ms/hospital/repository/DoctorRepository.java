@@ -1,0 +1,10 @@
+package com.ms.hospital.repository;
+
+import com.ms.hospital.entity.Doctor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
+    Doctor findByIdAndPhoneNumber(Long userId, String phoneNumber);
+}

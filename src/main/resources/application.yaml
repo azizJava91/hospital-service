@@ -1,0 +1,41 @@
+server:
+  port: 9091
+
+spring:
+  application:
+    name: "hospital"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hospitaldatabase
+    username: username
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
+jwt:
+  secret-key: "7f4a9c63f339110c36111661b1a568b342a1e5ab675b67a09a2e4986a2a4224a"
+  access-token-expiration: 900 # 900 seconds 15 minutes
+  refresh-token-expiration:  2592000 # seconds = 1 month
+
+register:
+  secret-key: "6598b1401213c9204763656f5e1d8d863bb117bf7d962a7d477e927298459701"
+  token-expiration: 360 # seconds 6 minutes
+
+logging:
+  config: classpath:logback-spring.xml
+
+hospital:
+  issuer:
+    key: "smart-hospital"
+otp:
+  expiration-minutes: 3
+msm:
+  api:
+    url: http://api.msm.az
+    username: test_apii
+    apikey: 85NJkcZ7
+    sendername: AL&GO

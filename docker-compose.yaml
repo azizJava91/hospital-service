@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: db-hospital
+    restart: always
+    environment:
+      POSTGRES_DB: hospitaldatabase
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - kong-net
+
+#  hospital-service:
+#    image: azizjava91/hospital-service:latest
+#    container_name: hospital-service
+#    restart: always
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://db-hospital:5432/hospitaldatabase
+#      SPRING_DATASOURCE_USERNAME: username
+#      SPRING_DATASOURCE_PASSWORD: password
+#    depends_on:
+#      - postgres
+#    ports:
+#      - "9091:9091"
+#    networks:
+#      - kong-net
+
+volumes:
+  postgres_data:
+
+networks:
+  kong-net:
+    external: true
+

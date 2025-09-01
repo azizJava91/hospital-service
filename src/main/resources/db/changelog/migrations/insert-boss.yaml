@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: aziz
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1
+              - column:
+                  name: phone_number
+                  value: "+994709957000"
+              - column:
+                  name: password
+                  value: "$2a$10$KfQlIYeBmYGKpJyaulO4BeJI81fmQlZhzQsK/mFciTQ29e/3Rsu7m"
+              - column:
+                  name: name
+                  value: "Əziz"
+              - column:
+                  name: surname
+                  value: "Niftalızadə"
+              - column:
+                  name: birth_date
+                  valueDate: "1991-04-02"
+              - column:
+                  name: created_at
+                  valueDate: "2025-08-24T18:24:52.418878"
+              - column:
+                  name: status
+                  value: "ACTIVE"
+              - column:
+                  name: role
+                  value: "BOSS"
+              - column:
+                  name: about
+                  value: "My name is Aziz. I am a creator"
+              - column:
+                  name: fin
+                  value: "62HJ5KQ"
